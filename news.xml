@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nitf>
+    <head>
+        <title>Judul berita</title>
+        <docdata>...</docdata>
+    </head>
+    <body>
+        <body.head>
+            <headline>
+                <hll>Judul utama</hll>
+            </headline>
+            <byline>Penulis</byline>
+        </body.head>
+        <body.content>
+            <p>Isi berita...</p>
+        </body.content>
+    </body>
+</nitf>

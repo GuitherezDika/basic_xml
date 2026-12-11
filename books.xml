@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstore>
+    <book category='cooking'>
+        <title lang="en">My Italian</title>
+        <author>Gialda Re</author>
+        <year>2005</year>
+        <price>30.0</price>
+    </book>
+    <book category="children">
+        <title lang="en">Harry Potter</title>
+        <author>J.K. Rowling</author>
+        <year>2005</year>
+        <price>29.99</price>
+    </book>
+    <book category="web">
+        <title>Kick Start</title>
+        <author>McGroven</author>
+        <author>Botner</author>
+        <author>Kurt Cagle</author>
+        <author>Lin</author>
+        <author>Nagarajan</author>
+        <year>2003</year>
+        <price>49.99</price>
+    </book>
+    <book category="web" cover="paperback">
+        <title lang="en">Learning XML</title>
+        <author>Erik T. Ray</author>
+        <year>2003</year>
+        <price>39.95</price>
+    </book>
+
+</bookstore>

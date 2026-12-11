@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; background: #f2f4f7; display: flex; justify-content: center; padding: 40px; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); width: 360px; padding: 20px; }
+    .card h2 { margin: 0 0 12px; color: #0a6ed1; }
+    .row { display: flex; margin: 6px 0; }
+    .label { width: 90px; font-weight: 600; color: #555; }
+    .body { margin-top: 14px; padding: 12px; background: #eef5fc; border-left: 4px solid #0a6ed1; }
+    .error { color: #b00; }
+  </style>
+</head>
+<body>
+  <div class="card" id="note">Memuat...</div>
+
+  <script>
+    async function loadNote() {
+      const el = document.getElementById("note");
+      try {
+        const res = await fetch("note.xml");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+        if (xml.querySelector("parsererror")) throw new Error("XML tidak valid");
+
+        const get = tag => xml.querySelector(tag).textContent;
+
+        el.innerHTML = `
+          <h2>Note</h2>
+          <div class="row"><span class="label">Tanggal</span><span></span></div>
+          <div class="row"><span class="label">Jam</span><span></span></div>
+          <div class="row"><span class="label">Kepada</span><span></span></div>
+          <div class="row"><span class="label">Dari</span><span></span></div>
+          <div class="body"></div>`;
+
+        // textContent dipakai agar isi XML tidak dieksekusi sebagai HTML
+        const spans = el.querySelectorAll(".row span:last-child");
+        [get("date"), get("hour"), get("to"), get("from")].forEach((v, i) => spans[i].textContent = v);
+        el.querySelector(".body").textContent = get("body");
+      } catch (e) {
+        el.innerHTML = `<span class="error">Gagal memuat note.xml: ${e.message}</span>`;
+      }
+    }
+    loadNote();
+  </script>
+</body>
+</html>

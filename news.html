@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>News..</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+            width: 360px;
+            padding: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            color: #0a6ed1;
+        }
+
+        .row {
+            display: flex;
+            margin: 6px 0;
+        }
+
+        .label {
+            width: 90px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .body {
+            margin-top: 14px;
+            padding: 12px;
+            background: #eef5fc;
+            border-left: 4px solid #0a6ed1;
+        }
+
+        .error {
+            color: #b00;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" id="news">Memuat...</div>
+    <script>
+        async function loadNews() {
+            const el = document.getElementById("news");
+            // membuat variable baru
+            // ("news"): mencari elemen html dengan attribut ID = "news" <div id="news">...</div>
+            try {
+                const res = await fetch("news.xml");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+                if (xml.querySelector("parsererror")) throw new Error("XML tidak valid");
+
+                const get = tag => xml.querySelector(tag).textContent;
+                el.innerHTML = `
+                <h2>News</h2>
+                <div class="row"><span class="label">News:</span><span></span></div>
+                <div class="row"><span class="label">Main news:</span><span></span></div>
+                <div class="row"><span class="label">Writer:</span><span></span></div>
+                <div class="row"><span class="label">Content:</span><span></span></div>
+                <div class="body"></div>
+                `;
+
+                const spans = el.querySelectorAll(".row span:last-child");
+                [get("title"), get("hll"), get("byline"), get("p")].forEach((v, i) => spans[i].textContent = v)
+                el.querySelector(".body").textContent = get("body");
+            } catch (e) {
+                el.innerHTML = `<span class="error">Gagal memuat news.xml: ${e.message}</span>`;
+            }
+        }
+        loadNews();
+    </script>
+</body>
+
+</html>

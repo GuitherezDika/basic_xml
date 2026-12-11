@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Books</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #f2f4f7;
+            padding: 40px;
+        }
+
+        h2 {
+            color: #0a6ed1;
+        }
+
+        table {
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        }
+
+        th,
+        td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #0a6ed1;
+            color: #fff;
+        }
+
+        .error {
+            color: #b00;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Bookstore</h2>
+    <div id="books">Memuat...</div>
+
+    <script>
+        async function loadBooks() {
+            const el = document.getElementById("books");
+            try {
+                const res = await fetch("books.xml");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+                if (xml.querySelector("parsererror")) throw new Error("XML tidak valid");
+
+                const table = document.createElement("table");
+                table.innerHTML = "<tr><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Tahun</th><th>Harga</th></tr>";
+
+                xml.querySelectorAll("book").forEach(book => {
+                    const authors = [...book.querySelectorAll("author")].map(a => a.textContent).join(", ");
+                    const title = book.querySelector("title");
+                    const cells = [
+                        title.textContent + (title.getAttribute("lang") ? " (" + title.getAttribute("lang") + ")" : ""),
+                        authors,
+                        book.getAttribute("category"),
+                        book.querySelector("year").textContent,
+                        book.querySelector("price").textContent
+                    ];
+                    const tr = document.createElement("tr");
+                    // textContent agar isi XML tidak dieksekusi sebagai HTML
+                    cells.forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+                    table.appendChild(tr);
+                });
+
+                el.replaceChildren(table);
+            } catch (e) {
+                el.innerHTML = `<span class="error">Gagal memuat books.xml: ${e.message}</span>`;
+            }
+        }
+        loadBooks();
+    </script>
+</body>
+
+</html>
