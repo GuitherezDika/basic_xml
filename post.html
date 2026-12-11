@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>POST</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 60px;
+        }
+
+        #nama,
+        #message {
+            padding: 10px 14px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            width: 240px;
+            transition: border-color 0.2s;
+            margin-bottom: 16px;
+        }
+
+        #nama:focus,
+        #message:focus {
+            border-color: #1ae824;
+        }
+
+        #nama:focus {
+            border-color: #1ae824;
+        }
+
+        #nama:disabled {
+            background-color: #e0e0e0;
+        }
+
+        #kirim {
+            margin-top: 12px;
+            padding: 10px 24px;
+            font-size: 16px;
+            color: white;
+            background: #1ae824;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #kirim:hover {
+            background: #e8da1a;
+        }
+
+        #kirim:active {
+            transform: scale(0.96);
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: white;
+            border-left: 5px solid #1ae824;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            color: #333;
+            min-width: 240px;
+        }
+
+        #hasil:empty {
+            display: none;
+        }
+
+        .sukses {
+            border-left-color: #2e7d32;
+        }
+
+        .gagal {
+            border-left-color: #c63828;
+            color: #c62828
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <input type="text" id="nama" placeholder="Nama Anda" disabled> -->
+    <input type="text" id="nama" placeholder="Nama Anda">
+    <input type="text" id="message" placeholder="Pesan Anda">
+    <button id="kirim">Kirim</button>
+    <p id="hasil"></p>
+
+    <script>
+        const hasil = document.getElementById('hasil');
+        document.getElementById('kirim').onclick = function () {
+            const nama = document.getElementById("nama").value;
+            const message = document.getElementById("message").value;
+
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "/kirim");
+            xhr.setRequestHeader("Content-Type", "application/json");
+            // body berisi JSON
+
+            xhr.onload = function () {
+                const balasan = JSON.parse(xhr.responseText);
+                hasil.textContent = xhr.status + ": " + balasan.pesan;
+                hasil.className = xhr.status === 200 ? "sukses" : "gagal"
+            }
+            xhr.onerror = function () {
+                hasil.textContent = "Gagal terhubung ke server!"
+            }
+            xhr.send(JSON.stringify({ nama: nama, message: message }))
+            // ubah object JS menjadi teks JSON
+        }
+    </script>
+</body>
+
+</html>

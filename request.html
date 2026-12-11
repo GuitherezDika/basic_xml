@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        #hasil {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            font-size: 18px;
+            color: #333;
+        }
+
+        .nama {
+            font-weight: bold;
+            color: #1a73e8;
+            font-size: 20px;
+        }
+
+        .pesan {
+            margin: 8px 0 0;
+            color: #555;
+            font-style: italic;
+        }
+
+        .error {
+            background: #fdecea;
+            color: #b71c1c;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="hasil"></div>
+    <script>
+        const el = document.getElementById("hasil");
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", "note.xml");
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const xml = xhr.responseXML;
+                console.log(xml);
+                const to = xml.getElementsByTagName("dika")[0].textContent;
+                const body = xml.getElementsByTagName("body")[0].textContent;
+
+                el.innerHTML =
+                    "<span class='nama'>" + to + "</span>" +
+                    "<p class='pesan'>" + body + '</p>';
+            } else {
+                el.innerHTML = "Gagal, status " + xhr.status;
+                el.classList.add("error");
+            }
+        };
+        xhr.onerror = function () {
+            el.innerHTML = "Gagal terhubung ke server"
+        }
+        xhr.send();
+    </script>
+</body>
+
+</html>
