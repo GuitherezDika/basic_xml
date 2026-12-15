@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bookstore>
+
+<bookstore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="books.xsd">
     <book category='cooking'>
         <title lang="en">My Italian</title>
         <author>Gialda Re</author>
@@ -8,7 +10,7 @@
     </book>
     <book category="children">
         <title lang="en">Harry Potter</title>
-        <author>J.K. Rowling</author>
+        <author>666J.K. Rowling</author>
         <year>2005</year>
         <price>29.99</price>
     </book>
