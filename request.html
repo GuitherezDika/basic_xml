@@ -39,6 +39,12 @@
             background: #fdecea;
             color: #b71c1c;
         }
+
+        .child {
+            margin: 8px 0 0;
+            color: #2913a5;
+            font-style: italic;
+        }
     </style>
 </head>
 
@@ -59,6 +65,12 @@
                 el.innerHTML =
                     "<span class='nama'>" + to + "</span>" +
                     "<p class='pesan'>" + body + '</p>';
+
+                const anak = xml.documentElement.children;
+                // [date, hour, to, from, dika, body]
+                for (let i = 0; i < anak.length; i++) {
+                    console.log(anak[i].tagName + " = " + anak[i].textContent);
+                }
             } else {
                 el.innerHTML = "Gagal, status " + xhr.status;
                 el.classList.add("error");
@@ -68,6 +80,7 @@
             el.innerHTML = "Gagal terhubung ke server"
         }
         xhr.send();
+
     </script>
 </body>
 

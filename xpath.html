@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Books</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #f2f4f7;
+            padding: 40px;
+        }
+
+        h2 {
+            color: #0a6ed1;
+        }
+
+        table {
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        }
+
+        th,
+        td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #0a6ed1;
+            color: #fff;
+        }
+
+        .error {
+            color: #b00;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Bookstore XPath</h2>
+    <div id="books">Memuat...</div>
+    <script>
+        async function loadBooks() {
+            const el = document.getElementById('books');
+            try {
+                const res = await fetch('books.xml');
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+                if (xml.querySelector("parsererror")) throw new Error("XML tidak valid");
+
+                // TEORI
+                // xml.evaluate(ekspresi, kontekx, resolver, tipeHasil, hasilLama);
+                // ekspresi = "/bookstore/book/1"
+                // konteks = xml
+                // resolver = null (wajib)
+                // tipeHasil = XPathResult. ...,// xPathResult.
+                // hasilLama = null (wajib);
+
+                const book1 = xml.evaluate(
+                    // "/bookstore/book[1]", // pembacaan XML dimulai dari 1 bukan 0
+                    // "/bookstore/book[last()]", 
+                    // "/bookstore/book[last()-1]",
+                    // "/bookstore/book[position()<4]", // pembacaan XML dimulai dari 1 bukan 0
+                    // "/bookstore/book[price>35.0]", // pembacaan XML dimulai dari 1 bukan 0
+                    "/bookstore/book[price>35.0]/title", // pembacaan XML dimulai dari 1 bukan 0
+                    xml,
+                    null,
+                    // XPathResult.FIRST_ORDERED_NODE_TYPE,// hanya ambil 1 data pertama yang cocok
+                    XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,
+                    null
+                );
+                // console.log('==> ', book1.singleNodeValue);// relate dengan XPathResult.FIRST_ORDERED_NODE_TYPE
+                // console.log('==> ', book1.snapshotLength);// 2
+                for (let i = 0; i < book1.snapshotLength; i++) {
+                    console.log('++ ', book1.snapshotItem(i).textContent);
+                    /*
+                    ++  Kick Start
+                    ++  Learning XML
+                    */
+                }
+
+                // <book category='cooking'>
+                //     <title lang="en">My Italian</title>
+                //     <author>Gialda Re</author>
+                //     <year>2005</year>
+                //     <price>30.0</price>
+                // </book>
+
+                const h3 = xml.evaluate(
+                    "/bookstore/book",
+                    xml, null,
+                    XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+                console.log("Jumlah buku: --- ", h3);
+                /*
+                    booleanValue: (...)
+                    invalidIteratorState: false
+                    numberValue: (...)
+                    resultType: 7
+                    singleNodeValue: (...)
+                    snapshotLength: 4
+                    stringValue: (...)
+                */
+
+                for (let i = 0; i < h3.snapshotLength; i++) {
+                    console.log('-- ', h3.snapshotItem(i).getElementsByTagName("title")[0].textContent);
+                    console.log('-->> ', h3.snapshotItem(i).textContent);
+                }
+            } catch (e) {
+                console.log('error = ', e);
+            }
+        }
+        loadBooks();
+    </script>
+</body>
+
+</html>
