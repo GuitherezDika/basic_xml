@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Namespace</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+            width: 360px;
+            height: 300px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" id="note">Memuat...</div>
+
+    <script id="sap-ui-bootstrap" src="https://ui5.sap.com/resources/sap-ui-core.js" data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m" data-sap-ui-async="true" data-sap-ui-compatVersion="edge">
+        </script>
+    <script>
+        sap.ui.require(["sap/ui/core/Core", "sap/ui/core/mvc/XMLView"], function (Core, XMLView) {
+            Core.ready(async function () {
+                // Core.ready = menjalankan fungsi setelah UI5 selesai tersetup
+                try {
+                    const res = await fetch("namespace.xml");
+                    if (!res.ok) throw new Error("Status " + res.status);
+                    const xml = await res.text();
+                    const view = await XMLView.create({ definition: xml }); // menampilkan di UI
+                    document.getElementById("note").innerHTML = "";
+                    // document = seluruh halaman HTML
+                    // getElementById("note") = cari element dengan ID = note
+                    // innerHTML="" => dalam elemen HTML tersebut diisi ""
+
+                    view.placeAt("note");
+                    // hasil UI5 akan menimpa elemeent dengan Id = "note"
+                } catch (e) {
+                    console.error("Gagal:", e);
+                    document.getElementById("note").textContent = "Gagal: " + e.message;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
