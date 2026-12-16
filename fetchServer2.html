@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fetch</title>
+</head>
+
+<body>
+    <button id="retrieveBook">Ambil Buku</button>
+    <button id="sendBook">Kirim Buku</button>
+    <script>
+        const API = 'http://localhost:3001/api/books';
+
+        async function ambilBuku() {
+            console.log('== ambil buku');
+
+            try {
+                const res = await fetch(API);
+                if (!res.ok) throw new Error("Status" + res.status);
+                const teks = await res.text();
+                const xml = new DOMParser().parseFromString(teks, "application/xml");
+                const judul = xml.getElementsByTagName("title");
+                for (const t of judul) console.log(t.textContent);
+            } catch (e) {
+                console.error("Gagal:", e.message);
+            }
+        }
+
+
+        async function kirimBuku() {
+            console.log('== post buku');
+
+            const res = await fetch(API, {
+                method: 'POST',
+                headers: { "Content-Type": "application/xml" },
+                body: "<book><title>Belajar Fetch</title><price>25</price></book>"
+            });
+            console.log(res.status, await res.text());
+        }
+        document.getElementById("retrieveBook").onclick = ambilBuku;
+        document.getElementById("sendBook").onclick = kirimBuku;
+
+    </script>
+</body>
+
+</html>

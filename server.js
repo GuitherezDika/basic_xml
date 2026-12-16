@@ -35,7 +35,7 @@ http.createServer((req, res) => {
                 res.end(JSON.stringify({ pesan: "Halo " + data.nama + ", data " + data.message + " diterima!" }))
 
             } catch (e) {
-                res.writeHead(400, { "Content-Type": "application/json" })
+                res.writeHead(404, { "Content-Type": "application/json" })
                 res.end(JSON.stringify({ pesan: "JSON tidak valid!" }))
             }
         });
