@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    height="100%"
+>
+    <f:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        title="Data Produk"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+        adjustLabelSpan="false"
+        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+        columnsXL="1" columnsL="2" columnsM="1"
+    >
+        <f:content>
+            <core:Title text="Umum" />
+            <Label text="Nama Produk" required="true" />
+            <Input value="gelas" />
+            <Label text="Kategori" required="true" />
+            <Select>
+                <core:Item key="glass" text="Gelas" />
+                <core:Item key="aluminium" text="Aluminium" />
+                <core:Item key="ceramic" text="Keramik" />
+                <core:Item key="plastic" text="Plastik" />
+                <core:Item key="paper" text="Kertas Kopi" />
+            </Select>
+            <Label text="Deskripsi" />
+            <TextArea rows="2" />
+
+            <core:Title text="Harga" />
+            <Label text="Harga / Mata Uang" />
+            <Input placeholder="1.000" />
+            <Select>
+                <layoutData>
+                    <l:GridData span="XL3 L3 M4 S4" />
+                </layoutData>
+                <core:Item key="IDR" text="IDR" />
+                <core:Item key="USD" text="USD" />
+            </Select>
+            <Label text="Stok" />
+            <Input type="Number" />
+        </f:content>
+    </f:SimpleForm>
+
+    <HBox justifyContent="End" class="sapUiSmallMargin">
+        <Button text="Batal" class="sapUiTinyMarginEnd" />
+        <Button text="Simpan" class="Emphasized" />
+    </HBox>
+</mvc:View>

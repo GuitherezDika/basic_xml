@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    height="100%"
+>
+    <f:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        title="Data Karyawan"
+        labelSpanXL="4" labelSpanL="12" labelSpanM="4" labelSpanS="12"
+        adjustLabelSpan="true"
+        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1"
+    >
+        <f:content>
+            <Label text="Nama" required="true" />
+            <Input value="Budi" />
+
+            <Label text="Departmen" />
+            <Select>
+                <core:Item key="IT" text="IT" />
+                <core:Item key="HR" text="HR" />
+                <core:Item key="FIN" text="Finance" />
+            </Select>
+
+            <Label text="Kode Pos / Kota" />
+            <Input placeholder="Kode Pos">
+                <layoutData>
+                    <l:GridData span="XL12 L2 M3 S4" />
+                </layoutData>
+            </Input>
+            <Input placeholder="Kota" />
+            <Label text="Catatan" />
+            <TextArea rows="3" />
+            <Label text="Aktif" />
+            <Switch state="true" />
+        </f:content>
+    </f:SimpleForm>
+
+    <f:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        title="Dua Kolom"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+        columnsXL="2" columnsL="2" columnsM="1"
+    >
+        <f:content>
+            <core:Title text="Alamat" />
+            <Label text="Jalan" />
+            <Input />
+            <Label text="Kota" />
+            <Input />
+
+            <core:Title text="Kontak" />
+            <Label text="Email" />
+            <Input type="Email" />
+            <Label text="Telepon" />
+            <Input type="Tel" />
+        </f:content>
+    </f:SimpleForm>
+
+    <f:SimpleForm
+        editable="false"
+        layout="ResponsivGridLayout"
+        title="Mode Display"
+        labelSpanL="4" labelSpanM="4" labelSpanS="12"
+    >
+        <f:content>
+            <Label text="Nama" />
+            <Text text="Budi" />
+            <Label text="Departemen" />
+            <Text text="IT" />
+        </f:content>
+    </f:SimpleForm>
+    <HBox justifyContent="End" class="sapUiSmallMargin">
+        <Button text="Batal" class="sapUiTinyMarginEnd" />
+        <Button text="Simpan" type="Emphasized" />
+    </HBox>
+</mvc:View>

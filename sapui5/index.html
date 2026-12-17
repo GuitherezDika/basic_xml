@@ -18,7 +18,7 @@
             background: #fff;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-            width: 600px;
+            width: 1200px;
             min-height: 300px;
             padding: 20px;
         }
@@ -42,7 +42,9 @@
                 try {
                     // const res = await fetch("namespace.xml");
                     // const res = await fetch("layout.xml");
-                    const res = await fetch("gridFlex.xml");
+                    // const res = await fetch("gridFlex.xml");
+                    // const res = await fetch("simpleForm.xml");
+                    const res = await fetch("simpleForm2.xml");
                     if (!res.ok) throw new Error("Status " + res.status);
                     const xml = await res.text();
                     const view = await XMLView.create({ definition: xml }); // menampilkan di UI
