@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
+>
+    <VBox>
+        <Text text="Grid membagi elemen jadi 12 berdasar lebar screen laptop" />
+        <Text text="System mendeteksi lebar screen, dan laptop di range lebar 1024px - 1440px" />
+        <Text text="Kategori L" />
+        <Text text="Misal ditetapkan defaultSpan = L12" />
+        <Text text="Ui masing2 element 100% memanjang" />
+        <Text text="Misal ditetapkan defaultSpan = L2" />
+        <Text text="Jumlah element maksimal 6 / row " />
+    </VBox>
+    <l:Grid defaultSpan="L2 M12 S12">
+        <Button text="A" width="100%" />
+        <Button text="B" width="100%" />
+        <Button text="C" width="100%" />
+        <Button text="D" width="100%" />
+        <Button text="E" width="100%" />
+        <Button text="F" width="100%" />
+        <Button text="G" width="100%" />
+        <Button text="H" width="100%" />
+    </l:Grid>
+    <VBox>
+        <Text
+            text="Grid tidak pengaruh dengan lebar Card container nya; Card lebar 400px dengan Card lebar 1440px, jumlah element 6/row untuk L2" />
+        <Text text="FLEX" />
+        <Text text="Flex tidak ada kolom, dan lebar mengikuti isi" />
+    </VBox>
+    <VBox>
+        <Button text="A panjang" />
+        <Button text="B.." />
+        <Button text="C panjang panjang" />
+    </VBox>
+    <HBox justifyContent="Start">
+        <Button text="A" />
+        <Button text="B" />
+        <Button text="C" />
+    </HBox>
+    <HBox justifyContent="End">
+        <Button text="A" />
+        <Button text="B" />
+        <Button text="C" />
+    </HBox>
+    <HBox justifyContent="SpaceAround">
+        <Button text="A" />
+        <Button text="B" />
+        <Button text="C" />
+    </HBox>
+    <HBox height="80px" alignItems="End" class="pinkBg">
+        <Button text="D" />
+        <Text text="  style di index.html" />
+    </HBox>
+</mvc:View>

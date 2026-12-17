@@ -3,10 +3,26 @@
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
 >
-    <Page title="Daftar Buku">
-        <Input placeholder="Judul buku" />
-        <Text text="Harga: 25" />
+    <Page title="Daftar Buku" class="sapUiResponsiveContentPadding">
+        <content>
+            <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                <Label text="Judul Buku" labelFor="inputJudul" required="true" />
+                <Input id="inputJudul" placeholder="Masukkan judul buku" />
+
+                <Label text="Harga" />
+                <ObjectNumber number="25" unit="USD" emphasized="false" />
+            </form:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button text="Simpan" type="Emphasized" icon="sap-icon://save" />
+                <Button text="Batal" type="Transparent" />
+            </OverflowToolbar>
+        </footer>
         <Button text="Simpan" />
         <core:Icon src="sap-icon://add" />
     </Page>

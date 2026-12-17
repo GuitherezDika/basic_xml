@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
+>
+    <VBox class="sapUiSmallMargin">
+        <Label text="Judul" />
+        <Input />
+        <HBox justifyContent="End">
+            <Button text="Batal" class="sapUiTinyMarginEnd" />
+            <Button text="Simpan" class="Emphasized" />
+        </HBox>
+    </VBox>
+    <FlexBox direction="Row" wrap="Wrap" justifyContent="SpaceBetween" alignItems="Center">
+        <Text text="Kiri" />
+        <Text text="Kanan" />
+    </FlexBox>
+    <l:Grid defaultSpan="XL3 L4 M6 S12" hSpacing="1" vSpacing="1" xmlns:l="sap.ui.layout">
+        <Panel headerText="A" />
+        <Panel headerText="B" />
+        <Panel headerText="C" />
+        <Panel headerText="D" />
+    </l:Grid>
+    <Label text="Layout Basic Task" />
+    <HBox class="sapUiSmallMargin">
+        <Button text="Button A" />
+        <Button text="Button B" />
+        <Button text="Button C" />
+    </HBox>
+    <VBox class="sapUiSmallMargin">
+        <Button text="Button D" />
+        <Button text="Button E" />
+        <Button text="Button F" />
+    </VBox>
+    <l:Grid defaultSpan="XL3 L3 M6 S12" hSpacing="1" vSpacing="1" xmlns:l="sap.ui.layout">
+        <Button text="Button G" />
+        <Button text="Button H" />
+        <Button text="Button I" />
+        <Button text="Button J" />
+    </l:Grid>
+    <l:Grid defaultSpan="XL3 L4 M6 S12" hSpacing="1" vSpacing="1" xmlns:l="sap.ui.layout">
+        <Button text="Button K" />
+        <Button text="Button L" />
+        <Button text="Button M" />
+        <Button text="Button N" />
+    </l:Grid>
+    <HBox justifyContent="Start" alignItems="Center">
+        <Text text="tengah" />
+    </HBox>
+    <HBox>
+        <Input>
+            <layoutData>
+                <FlexItemData growFactor="1" />
+            </layoutData>
+        </Input>
+        <Button text="Cari" />
+    </HBox>
+</mvc:View>

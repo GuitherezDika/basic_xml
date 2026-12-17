@@ -18,15 +18,19 @@
             background: #fff;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-            width: 360px;
-            height: 300px;
+            width: 600px;
+            min-height: 300px;
             padding: 20px;
+        }
+
+        .sapMFlexBox.pinkBg {
+            background-color: rgb(238, 205, 234);
         }
     </style>
 </head>
 
 <body>
-    <div class="card" id="note">Memuat...</div>
+    <div class="card" id="noteUI5">Memuat...</div>
 
     <script id="sap-ui-bootstrap" src="https://ui5.sap.com/resources/sap-ui-core.js" data-sap-ui-theme="sap_horizon"
         data-sap-ui-libs="sap.m" data-sap-ui-async="true" data-sap-ui-compatVersion="edge">
@@ -36,20 +40,22 @@
             Core.ready(async function () {
                 // Core.ready = menjalankan fungsi setelah UI5 selesai tersetup
                 try {
-                    const res = await fetch("namespace.xml");
+                    // const res = await fetch("namespace.xml");
+                    // const res = await fetch("layout.xml");
+                    const res = await fetch("gridFlex.xml");
                     if (!res.ok) throw new Error("Status " + res.status);
                     const xml = await res.text();
                     const view = await XMLView.create({ definition: xml }); // menampilkan di UI
-                    document.getElementById("note").innerHTML = "";
+                    document.getElementById("noteUI5").innerHTML = "";
                     // document = seluruh halaman HTML
                     // getElementById("note") = cari element dengan ID = note
                     // innerHTML="" => dalam elemen HTML tersebut diisi ""
 
-                    view.placeAt("note");
+                    view.placeAt("noteUI5");
                     // hasil UI5 akan menimpa elemeent dengan Id = "note"
                 } catch (e) {
                     console.error("Gagal:", e);
-                    document.getElementById("note").textContent = "Gagal: " + e.message;
+                    document.getElementById("noteUI5").textContent = "Gagal: " + e.message;
                 }
             });
         });

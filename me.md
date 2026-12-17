@@ -104,3 +104,6 @@ run terminal:
         });
     </script>
 ============= BASIC SCRIPT =======================
+
+jika ui browser masih belum terupdate data baru
+Di browser, tekan Ctrl+F5 di http://10.151.9.90:8080/. Jika masih lama, buka DevTools (F12), centang Network → Disable cache, lalu reload.
