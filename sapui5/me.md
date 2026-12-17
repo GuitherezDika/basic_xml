@@ -8,3 +8,10 @@ Prioritas belajar untuk Fiori:
 Referensi:
 SAP Fiori Design Guidelines
 UI5 Demo Kit: Using Container Content Padding / Margin CSS Classes
+
+Catatan: state ObjectStatus
+- Success (hijau): Tersedia
+- Warning (oranye): Stok Menipis, bisa dengan icon="sap-icon://alert"
+- Error (merah): Habis
+- Information (biru): Draft
+- None: Belum diproses
